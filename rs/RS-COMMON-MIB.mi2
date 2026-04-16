@@ -1,0 +1,285 @@
+-- **********************************************************************
+-- **********************************************************************
+-- **
+-- **  COPYRIGHT      (c) 2018 Rohde & Schwarz GmbH & Co. KG
+-- **                          Muehldorfstrasse 15
+-- **                          D-81671 Muenchen
+-- **                          Germany
+-- **
+-- ** - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+-- **
+-- **  MODULE         RS-COMMON-MIB.my
+-- **
+-- **  DESCRIPTION    Rohde & Schwarz GmbH & Co. KG common SNMP mib
+-- **
+-- **  HISTORY        2018-04-18 Cornelius Soell
+-- **                 rsProdBroadcastAmplifier added
+-- **
+-- **                 2018-03-27 Cornelius Soell
+-- **                 rsProdSatelliteIntelligence added
+-- **                 rsProdSIInradios added
+-- **
+-- **                 2017-05-04 Cornelius Soell
+-- **                 rsProdBroadcastFBMS added
+-- **
+-- **                 2015-10-07 Cornelius Soell
+-- **                 rsProdIPInterception added
+-- **
+-- **                 2014-05-02 Christian Hoelzl
+-- **                 rsProdRadioMonitoring added
+-- **                 rsProdRadioMonitoringSystems added
+-- **                 rsProdRadioMonitoringEquipments added
+-- **                 rsProdMobileRadioTesters added
+-- **                 rsProdMobileRadioTestMonitoring added
+-- **
+-- **                 2013-11-22 Christian Hoelzl
+-- **                 rsCompanySerrvices added
+-- **                 rsInformationTechnology added
+-- **                 rsInfoTechSecurityServices added
+-- **
+-- **                 2010-08-09 Christian Hoelzl
+-- **                 rsProdRadioCommEquipment added
+-- **
+-- **                 05/27/2008 Christian Hoelzl
+-- **                 rsProdBroadcastHeadend added
+-- **
+-- **                 05/07/2008 Christian Hoelzl
+-- **                 rsProdRadioCommSystems added
+-- **
+-- **                 10/31/2007 Christian Hoelzl
+-- **                 rsProdRadioCommunications added
+-- **                 rsProdRadioCommCommon added
+-- **                 rsProdRadioCommSeries4200 added
+-- **
+-- **                 09/05/2006 Christian Hoelzl
+-- **                 rsCrypto added
+-- **
+-- **                 06/24/2005 Christian Hoelzl
+-- **                 first version
+-- **
+-- **********************************************************************
+-- **********************************************************************
+
+RS-COMMON-MIB DEFINITIONS ::= BEGIN
+
+    IMPORTS enterprises, OBJECT-IDENTITY, MODULE-IDENTITY FROM SNMPv2-SMI;
+
+    rsRoot MODULE-IDENTITY
+        LAST-UPDATED "201804180900Z" -- April 18, 2018 at 09:00 GMT
+        ORGANIZATION
+            "Rohde&Schwarz GmbH & Co.KG"
+        CONTACT-INFO
+            "Rohde & Schwarz GmbH & Co. KG
+             Muehldorfstrasse 15
+             81671 Munich
+             Germany"
+        DESCRIPTION
+            "The root OID of Rohde&Schwarz GmbH & Co.KG"
+        REVISION "201804180900Z" -- April 18, 2018 at 09:00 GMT
+        DESCRIPTION
+            "rsProdBroadcastFBMS added to RS-COMMON-MIB"
+        ::= { enterprises 2566 }
+
+    rsCommon OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for common object and event definitions"
+        ::= { rsRoot 113 }
+
+    rsProducts OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for products."
+        ::= { rsRoot 127 }
+
+    rsProdBroadcast OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for broadcast products."
+        ::= { rsProducts 1 }
+
+    rsProdBroadcastMeasurement OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for broadcast measurement products."
+        ::= { rsProdBroadcast 1 }
+
+    rsProdBroadcastTransmitter OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for broadcast transmitter products."
+        ::= { rsProdBroadcast 2 }
+
+    rsProdBroadcastHeadend OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for broadcast headend products."
+        ::= { rsProdBroadcast 3 }
+
+    rsProdBroadcastFBMS OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for file based media solutions."
+        ::= { rsProdBroadcast 4 }
+
+    rsProdBroadcastAmplifier OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for broadcast amplifier products."
+        ::= { rsProdBroadcast 5 }
+
+    rsProdRadioCommunications OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for radio communication products."
+        ::= { rsProducts 2 }
+
+    rsProdRadioCommCommon OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for radio communication product common features."
+        ::= { rsProdRadioCommunications 1 }
+
+    rsProdRadioCommSeries4200 OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for radio communication series 4200."
+        ::= { rsProdRadioCommunications 2 }
+
+    rsProdRadioCommSystems OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for radio communication systems."
+        ::= { rsProdRadioCommunications 3 }
+
+    rsProdRadioCommEquipment OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for radio communication equipment."
+        ::= { rsProdRadioCommunications 4 }
+
+    rsProdRadioMonitoring OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for radio monitoring."
+        ::= { rsProducts 3 }
+
+    rsProdRadioMonitoringSystems OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for radio monitoring systems."
+        ::= { rsProdRadioMonitoring 1 }
+
+    rsProdRadioMonitoringEquipments OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for radio monitoring equipments."
+        ::= { rsProdRadioMonitoring 2 }
+
+    rsProdMobileRadioTesters OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for radio testers."
+        ::= { rsProducts 4 }
+
+    rsProdMobileRadioTestMonitoring OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for radio tester monitoring."
+        ::= { rsProdMobileRadioTesters 1 }
+
+    rsProdIPInterception OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for IP interception products."
+        ::= { rsProducts 5 }
+
+    rsProdSatelliteIntelligence OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for satellite intelligence products."
+        ::= { rsProducts 6 }
+
+    rsProdSIInradios OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for INRADIOS satellite intelligence products."
+        ::= { rsProdSatelliteIntelligence 1 }
+
+    rsRequirements OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for management application requirements"
+        ::= { rsRoot 131 }
+
+    rsExperimental OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for experimental definitions"
+        ::= { rsRoot 137 }
+
+    rsCapabilities OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for agent capabilities"
+        ::= { rsRoot 139 }
+
+    rsRegistration OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for registrations"
+        ::= { rsRoot 149 }
+
+    rsRegModules OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for modules registrations"
+        ::= { rsRegistration 1 }
+
+    rsRegBroadcast OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Description."
+        ::= { rsRegistration 2 }
+
+    rsRegBroadcastMeasurement OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Description."
+        ::= { rsRegBroadcast 1 }
+
+    rsRegBroadcastTransmitter OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Description."
+        ::= { rsRegBroadcast 2 }
+
+    rsCrypto OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "Sub-tree for crypto algorithms"
+        ::= { rsRoot 151 }
+
+    rsCompanyServices OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "RS internal services"
+        ::= { rsRoot 160 }
+
+    rsInformationTechnology OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "IT organisation and information services"
+        ::= { rsCompanyServices 1 }
+
+    rsInfoTechSecurityServices OBJECT-IDENTITY
+        STATUS current
+        DESCRIPTION
+            "IT security services"
+        ::= { rsInformationTechnology 1 }
+
+END
+
+--
+-- RS-COMMON-MIB.my
+--

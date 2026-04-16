@@ -1,0 +1,90 @@
+========================================================================
+    OIDs SNMP - TRANSMISSORES ROHDE & SCHWARZ (Linha RS-XX9)
+========================================================================
+
+Este documento contém as principais OIDs (numéricas e de texto) para 
+monitoramento de transmissores Rohde & Schwarz, focando em potência,
+temperatura e detalhes das gavetas/amplificadores, bem como o sistema de
+arrefecimento líquido.
+
+A OID base (Enterprise OID) da Rohde & Schwarz e desses transmissores
+geralmente começa em: .1.3.6.1.4.1.2566.127.1.2.216
+
+
+------------------------------------------------------------------------
+1. PARÂMETROS GLOBAIS DO TRANSMISSOR
+------------------------------------------------------------------------
+Utilize para ler a saída final de potência da máquina como um todo.
+
+- Potência Direta (Forward Power) Total:
+  * Nome: txTransStForwardPower
+  * OID Numérica: .1.3.6.1.4.1.2566.127.1.2.216.3.1.1.3.1.1
+
+- Potência Refletida (Reflected Power) Total:
+  * Nome: txTransStReflectedPower
+  * OID Numérica: .1.3.6.1.4.1.2566.127.1.2.216.3.1.1.3.1.2
+
+
+------------------------------------------------------------------------
+2. STATUS E LEITURAS DAS GAVETAS / AMPLIFICADORES
+------------------------------------------------------------------------
+OBSERVAÇÃO: Estas OIDs retornam dados tabulares. Se você der um "SNMP GET",
+provavelmente dará erro de objeto inexistente sem passar o índice correto.
+Use "SNMP WALK" nestas raízes para ver o status de CADA gaveta. O final 
+da OID recebida mostrará a qual gaveta a leitura pertence (.1, .2, etc).
+
+- Temperatura de Cada Amplificador:
+  * Nome: txAmpStTemperature
+  * OID Numérica: .1.3.6.1.4.1.2566.127.1.2.216.3.1.10.2.1.22
+
+- Potência Direta (Saída) de Cada Amplificador:
+  * Nome: txAmpStPwrOut
+  * OID Numérica: .1.3.6.1.4.1.2566.127.1.2.216.3.1.10.2.1.11
+
+- Potência Refletida de Cada Amplificador:
+  * Nome: txAmpStReflOut
+  * OID Numérica: .1.3.6.1.4.1.2566.127.1.2.216.3.1.10.2.1.12
+
+- Status / Estado de Alerta do Amplificador:
+  * Nome: txAmpNotificationState
+  * OID Numérica: .1.3.6.1.4.1.2566.127.1.2.216.3.1.10.1.1.8
+
+
+------------------------------------------------------------------------
+3. SISTEMA DE ARREFECIMENTO A LÍQUIDO (LIQUID COOLING)
+------------------------------------------------------------------------
+OIDs provenientes do módulo RS-XX9-LIQUID-COOLING-MIB. Também funcionam
+como tabelas dependendo da quantidade de circuitos/sensores.
+
+- Temperatura do Líquido de Entrada (Inlet):
+  * Nome: lqStInletTemperature
+  * OID Numérica: .1.3.6.1.4.1.2566.127.1.2.216.100.1.1.2.1.2
+
+- Temperatura do Líquido de Saída (Outlet):
+  * Nome: lqStOutletTemperature
+  * OID Numérica: .1.3.6.1.4.1.2566.127.1.2.216.100.1.1.2.1.5
+
+- Pressão do Sistema de Arrefecimento:
+  * Nome: lqStCoolantPressure
+  * OID Numérica: .1.3.6.1.4.1.2566.127.1.2.216.100.1.1.2.1.8
+
+
+========================================================================
+INSTRUÇÕES DE USO BÁSICO EM TERMINAL (LINUX)
+========================================================================
+
+Se você possui a ferramenta "snmpwalk" instalada, você pode realizar 
+leituras para descobrir todos os sensores usando a comunidade pública ou
+a comunidade configurada em seu transmissor. 
+
+Exemplo prático de consulta para ver a Temperatura de todos os amplificadores:
+  snmpwalk -v2c -c public <ENDERECO_IP_DO_TRANSMISSOR> .1.3.6.1.4.1.2566.127.1.2.216.3.1.10.2.1.22
+
+Exemplo para ler a Potência Total:
+  snmpget -v2c -c public <ENDERECO_IP_DO_TRANSMISSOR> .1.3.6.1.4.1.2566.127.1.2.216.3.1.1.3.1.1.0
+  (Ao testar uma OID simples, geralmente utilizamos o .0 no final para valores fixos).
+
+Se for utilizar o Zabbix, PRTG ou outro software visual de monitoramento, 
+você pode simplesmente registrar um novo item apontando para a "OID Numérica" com 
+o tipo SNMPv2c correspondente.
+========================================================================
