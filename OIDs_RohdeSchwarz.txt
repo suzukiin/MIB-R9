@@ -47,7 +47,36 @@ da OID recebida mostrará a qual gaveta a leitura pertence (.1, .2, etc).
 
 - Status / Estado de Alerta do Amplificador:
   * Nome: txAmpNotificationState
-  * OID Numérica: .1.3.6.1.4.1.2566.127.1.2.216.3.1.10.1.1.8
+  * OID Numérica Base: .1.3.6.1.4.1.2566.127.1.2.216.3.1.10.1.1.8
+  
+  (NOTA SOBRE OS ALERTAS: A resposta do snmpwalk nesta OID trará um índice logo após 
+  o identificador do amplificador (ex: para o Amp 1 -> ...8.1.1.1.[CÓDIGO])).
+  
+  CÓDIGOS DOS ALARMES (Final da OID):
+  .10000 = txAmpSummary (Resumo geral da gaveta. Utilize este para monitoramento básico)
+  .10001 = txAmpRfPowerFail (Falha de Potência RF)
+  .10002 = txAmpReflection (Painel refletindo potência de volta)
+  .10003 = txAmpSupplyFail (Falha na Alimentação)
+  .10004 = txAmpRfInFail (Falha no Sinal de Entrada/Driver)
+  .10005 = txAmpMute (Status de Mute / Silenciado)
+  .10006 = txAmpTemperatureFail (Alarme de Temperatura/Sobreaquecimento)
+  .10007 = txAmpTransistorFail (Falha em um Transistor/Modulo LDMOS)
+  .10008 = txAmpRegulationFail (Falha na Regulação de Corrente/Tensão)
+  .10009 = txAmpAcFail (Falha na Alimentação AC)
+  .10010 = txAmpDcFail (Falha em Tensão Contínua)
+  .10012 = txAmpLink (Status da Conexão. "5" = Conectado)
+  .10013 = txAmpBiasFail (Falha no BIAS / Corrente de Repouso)
+  .10014 = txAmpInitFail (Falha na Inicialização)
+  .10015 = txAmpAbsorberFail (Falha na Carga / Absorbedor Interno)
+  .10016 = txAmpOn (Sinal "Ligar". Gaveta Ativada pelo Sistema. "5" = Ligada)
+  .10017 = txAmpBlocking (Gaveta Bloqueada / Bloqueio Ativo)
+  
+  SIGNIFICADO DOS VALORES MÚLTIPLOS (O que o equipamento responde na OID acima):
+  1 = Undefined (Indefinido)
+  2 = Off (Para Alarmes de falha, significa "Inativo / Sem Falha" - Tudo normal)
+  3 = Fault (Falha Crítica na Gaveta)
+  4 = Warning (Atenção / Aviso)
+  5 = Ok (Para o "Summary" ou "AmpOn", significa que está tudo bem/ativo)
 
 
 ------------------------------------------------------------------------
